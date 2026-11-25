@@ -13,7 +13,8 @@ These settings target Ubuntu 22.04.5 on WSL2. The installer verified the publish
 | Cassandra | 5.0.9, `~/.local/opt/expense-pipeline/jdk-17.0.21.1+2` | CQL 9042, internode 7000, local JMX 7199 | 1.5 GiB heap, 2.5 GiB allowance |
 | Spark | 3.5.10, Temurin 17.0.21.1+2, Scala 2.12.18 (binary 2.12), Python 3.10.12 at `/usr/bin/python3` | RPC 7077/7078, UIs 18080/18081, application UI from 4040 | 384 MiB per daemon, worker limited to 4 cores and 2 GiB of executor heap, smoke test driver 768 MiB and executor 1 GiB. Allowance 4 GiB |
 | Existing MySQL | Ubuntu MySQL 8.0.46 | 3306, 33060 | 0.75 GiB allowance |
-| Later backend | Spring Boot 4.2.0, Ubuntu Java 21.0.13.1+2, Gradle Wrapper 8.14.3 | 8080 reserved | 512 MiB planned heap, 0.75 GiB allowance |
+| Employee API | Spring Boot 4.2.0, Ubuntu Java 21.0.13.1+2, Gradle Wrapper 8.14.3 | HTTP 8080 | 512 MiB heap, 0.75 GiB allowance |
+| Spark query service | Same Spark cluster, Temurin 17, and Python as ingestion | HTTP 8090 | 512 MiB driver, one core and 768 MiB executor inside the Spark budget |
 
 The audit allocates 11.5 GiB including the future producer and Gradle, leaving about 3.5 GiB for WSL and other processes. Review the [environment audit](environment-audit.md) for the compatibility sources and full budget. Spark resolves the exact artifacts `org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.10` and `com.datastax.spark:spark-cassandra-connector_2.12:3.5.1` for the smoke test. Kafka's 2.13 distribution suffix applies to the broker itself. [Spark Kafka dependency](https://repo.maven.apache.org/maven2/org/apache/spark/spark-sql-kafka-0-10_2.12/3.5.10/spark-sql-kafka-0-10_2.12-3.5.10.pom) · [Kafka compatibility](https://kafka.apache.org/42/getting-started/compatibility/) · [Spark Cassandra compatibility](https://github.com/apache/cassandra-spark-connector#version-compatibility) · [Spring Boot requirements](https://docs.spring.io/spring-boot/4.2/system-requirements.html)
 
