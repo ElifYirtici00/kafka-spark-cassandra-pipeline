@@ -1,0 +1,47 @@
+# IDE settings
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Java / Gradle
+.gradle/
+build/
+dist/
+out/
+*.class
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+application-local.yaml
+secrets/
+*.key
+*.pem
+
+# Runtime files
+logs/
+*.log
+pids/
+checkpoints/
+runtime/
+/data/
+/distributions/
+
+# OS metadata
+.DS_Store
+Thumbs.db
