@@ -41,14 +41,6 @@ The first run reads from the earliest retained offsets. Spark stores progress in
 
 Each `foreachBatch` call writes valid rows and rejections with Cassandra upserts. A write error fails the batch. On restart Spark can retry an uncommitted batch, including one that already wrote some rows. The same Kafka record maps to the same Cassandra primary key, preventing duplicate rows on replay. The two Cassandra writes and Spark's checkpoint commit are separate operations, so a partial batch can be visible before retry. Topic recreation can reuse offsets, and the schema assumes topic identities remain stable. The single-node replication and unbucketed per-employee partitions are sized for the demonstration.
 
-## Read an exact total through Spark
-
-Supply the employee ID and the expected total for the records currently in Cassandra.
-
-```bash
-bash scripts/spark-submit-native.sh spark/verify_expense_total.py 7934 320.00
-```
-
 ## Live verification
 
 25 November 2026. Before startup, the four topics each had one partition. Their end offsets were 3 for accounting, 2 for research, 3 for sales, and 0 for operations, with all start offsets at 0. The initial catch-up matched all eight existing records in Cassandra.

@@ -2,7 +2,7 @@
 
 Big Data Project 3 tracks employee expenses by department and displays each employee's profile and cumulative expenses on a single web page.
 
-Development uses WSL/Linux, native service installations, and Gradle for Java builds. See the [native infrastructure guide](docs/native-infrastructure.md), [employee data setup](docs/project3-data.md), [expense producer guide](docs/expense-producer.md), [streaming ingestion guide](docs/expense-ingestion.md), [employee API guide](docs/employee-api.md), and [milestone checklist](docs/milestones.md).
+Development uses WSL/Linux, native service installations, and Gradle for Java builds. See the [native infrastructure guide](docs/native-infrastructure.md), [employee data setup](docs/project3-data.md), [expense producer guide](docs/expense-producer.md), [streaming ingestion guide](docs/expense-ingestion.md), [employee API guide](docs/employee-api.md).
 
 The dashboard runs at `http://127.0.0.1:8080/`. The [presentation guide](docs/final-demo.md) covers startup, generating and tracing expenses, and the final verification.
 

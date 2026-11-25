@@ -32,7 +32,6 @@ Use `--count` to stop after a fixed number of confirmed records. Use `--seed` to
 
 ```bash
 bash scripts/expense-producer.sh --count 8 --seed 2 --start-time 2026-11-25T12:00:00
-producer/.venv/bin/python -m unittest -v producer.test_expense_producer
 ```
 
 ## Inspect Kafka
