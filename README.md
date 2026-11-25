@@ -2,12 +2,12 @@
 
 Big Data Project 3 tracks employee expenses by department and displays each employee's profile and cumulative expenses on a single web page.
 
-The repository contains the initial scaffold and documentation. The application has not been implemented yet. Development uses WSL/Linux, native service installations, and Gradle for Java builds. See [the milestone checklist](docs/milestones.md) for progress.
+The application has not been implemented yet. Development uses WSL/Linux, native service installations, and Gradle for Java builds. See the [native infrastructure guide](docs/native-infrastructure.md) for service commands and the [milestone checklist](docs/milestones.md) for progress.
 
 ## Architecture
 
 1. MySQL stores employee records from `emp.csv` and department records from `dept.csv`.
-2. A single producer generates one CSV expense record per second. It looks up the employee's department in MySQL and sends the expense to the matching Kafka topic, `accounting`, `research`, `sales`, or `operations`.
+2. The assignment's single POS simulator generates one CSV expense record per second. The Kafka producer looks up the employee's department in MySQL and sends the expense to the matching topic, `accounting`, `research`, `sales`, or `operations`.
 
    ```csv
    user_id,date_time,description,type,count,payment

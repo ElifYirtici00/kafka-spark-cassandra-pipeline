@@ -1,11 +1,11 @@
 # Milestones
 
 - [x] Repository scaffold
-- [ ] Compatible native service installations
+- [x] Compatible native service installations
 - [ ] MySQL employee data and HDFS photos
 - [ ] Expense producer and Kafka routing
 - [ ] Spark ingestion into Cassandra
 - [ ] Spark totals and Spring Boot integration
 - [ ] Web page and end-to-end demonstration
 
-Exact software versions have yet to be confirmed.
+The [native infrastructure guide](native-infrastructure.md) records the version pins and live verification results.

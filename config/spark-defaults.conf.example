@@ -1,0 +1,11 @@
+spark.master                     spark://127.0.0.1:7077
+spark.driver.host                127.0.0.1
+spark.driver.bindAddress         127.0.0.1
+spark.driver.memory              768m
+spark.executor.memory            1g
+spark.executor.cores             2
+spark.cores.max                  2
+spark.pyspark.python             /usr/bin/python3
+spark.pyspark.driver.python      /usr/bin/python3
+spark.cassandra.connection.host  127.0.0.1
+spark.cassandra.connection.port  9042
