@@ -2,7 +2,7 @@
 
 Big Data Project 3 tracks employee expenses by department and displays each employee's profile and cumulative expenses on a single web page.
 
-The application has not been implemented yet. Development uses WSL/Linux, native service installations, and Gradle for Java builds. See the [native infrastructure guide](docs/native-infrastructure.md) for service commands and the [milestone checklist](docs/milestones.md) for progress.
+The application has not been implemented yet. Development uses WSL/Linux, native service installations, and Gradle for Java builds. See the [native infrastructure guide](docs/native-infrastructure.md) for service commands, the [employee data setup](docs/project3-data.md) for the MySQL and HDFS import, and the [milestone checklist](docs/milestones.md) for progress.
 
 ## Architecture
 

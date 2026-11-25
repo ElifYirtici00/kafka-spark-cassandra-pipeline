@@ -2,7 +2,7 @@
 
 - [x] Repository scaffold
 - [x] Compatible native service installations
-- [ ] MySQL employee data and HDFS photos
+- [x] MySQL employee data and HDFS photos
 - [ ] Expense producer and Kafka routing
 - [ ] Spark ingestion into Cassandra
 - [ ] Spark totals and Spring Boot integration
