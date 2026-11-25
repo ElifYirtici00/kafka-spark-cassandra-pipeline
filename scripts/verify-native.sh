@@ -134,10 +134,7 @@ print("PASS: Spark master has one live worker with four cores and 2048 MiB")
   cql "SELECT description FROM $keyspace.records WHERE record_id = 1" | grep -q 'cql probe'
   echo "PASS: dedicated Cassandra keyspace write and read"
 
-  if ! timeout 600s env "JAVA_HOME=$java17" SPARK_LOCAL_IP=127.0.0.1 "SPARK_LOCAL_DIRS=$state/spark/local" \
-    "$spark/bin/spark-submit" --properties-file "$repo/config/spark-defaults.conf.example" --driver-memory 768m \
-    --conf "spark.jars.ivy=$state/spark/ivy" --conf "spark.jars.ivySettings=$repo/config/spark-ivysettings.xml" \
-    --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.10,com.datastax.spark:spark-cassandra-connector_2.12:3.5.1 \
+  if ! timeout 600s bash "$repo/scripts/spark-submit-native.sh" \
     "$repo/scripts/spark-connector-smoke.py" "$topic" "$keyspace" >"$state/logs/spark-connector-smoke.log" 2>&1; then
     printf 'Spark smoke test failed. See %s/logs/spark-connector-smoke.log\n' "$state" >&2
     return 1

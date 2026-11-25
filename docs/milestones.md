@@ -4,7 +4,7 @@
 - [x] Compatible native service installations
 - [x] MySQL employee data and HDFS photos
 - [x] Expense producer and Kafka routing
-- [ ] Spark ingestion into Cassandra
+- [x] Spark ingestion into Cassandra
 - [ ] Spark totals and Spring Boot integration
 - [ ] Web page and end-to-end demonstration
 

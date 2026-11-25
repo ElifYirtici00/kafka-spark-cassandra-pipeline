@@ -49,4 +49,4 @@ All fixed infrastructure ports in the table were observed listening. HDFS RPC, M
 | Kafka → Spark → Cassandra | Passed. The two pinned Spark connectors ran in the same standalone job. Spark read back the Cassandra row and returned a payment sum of `12.34`. A separate CQL read-back matched all four fields of the Kafka record. |
 | Cleanup | Passed. The disposable HDFS directory, Kafka topic, and Cassandra keyspace were removed. |
 
-The POS simulator, department topics and routing, employee data import, continuous ingestion, and the Spring Boot application are later milestones. This smoke test uses a bounded Kafka read and a disposable Cassandra table.
+This infrastructure smoke test uses a bounded Kafka read and a disposable Cassandra table. [Continuous ingestion guide](expense-ingestion.md)

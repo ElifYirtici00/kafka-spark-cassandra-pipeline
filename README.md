@@ -2,7 +2,7 @@
 
 Big Data Project 3 tracks employee expenses by department and displays each employee's profile and cumulative expenses on a single web page.
 
-Development uses WSL/Linux, native service installations, and Gradle for Java builds. See the [native infrastructure guide](docs/native-infrastructure.md), [employee data setup](docs/project3-data.md), [expense producer guide](docs/expense-producer.md), and [milestone checklist](docs/milestones.md).
+Development uses WSL/Linux, native service installations, and Gradle for Java builds. See the [native infrastructure guide](docs/native-infrastructure.md), [employee data setup](docs/project3-data.md), [expense producer guide](docs/expense-producer.md), [streaming ingestion guide](docs/expense-ingestion.md), and [milestone checklist](docs/milestones.md).
 
 ## Architecture
 
@@ -13,7 +13,7 @@ Development uses WSL/Linux, native service installations, and Gradle for Java bu
    user_id,date_time,description,type,count,payment
    ```
 
-3. Spark consumes the Kafka records and stores every expense in Cassandra.
+3. Spark Structured Streaming writes valid expenses and rejected payloads to separate Cassandra tables.
 4. HDFS stores employee photos.
 5. On a web request, Spring Boot retrieves the employee profile from MySQL and the photo from HDFS. Spark reads the employee's expenses from Cassandra, calculates the cumulative total, and returns it to Spring Boot.
 6. A single web page displays the employee photo, name, manager name, salary, commission, department, and total expense.
