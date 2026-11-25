@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#143b33">
+    <title>Employee Expenses</title>
+    <link rel="stylesheet" href="/dashboard.css">
+    <script src="/dashboard.js" defer></script>
+</head>
+<body>
+    <main class="dashboard">
+        <header class="masthead">
+            <div class="masthead-copy">
+                <h1>Employee expenses</h1>
+                <p>Totals reflect expenses already processed.</p>
+            </div>
+            <p class="employee-count" hidden><strong id="employee-count"></strong> <span>Employees</span></p>
+        </header>
+
+        <section class="directory" aria-labelledby="directory-title">
+            <div class="directory-toolbar">
+                <div>
+                    <h2 id="directory-title">Employee directory</h2>
+                    <p class="refresh-time">Last successful refresh <time id="refresh-time">—</time></p>
+                </div>
+                <div class="controls">
+                    <div class="auto-controls">
+                        <label class="auto-label"><input id="auto-refresh" type="checkbox"> Auto-refresh</label>
+                        <select id="refresh-interval" aria-label="Auto-refresh interval">
+                            <option value="15">15 seconds</option>
+                            <option value="30" selected>30 seconds</option>
+                            <option value="60">60 seconds</option>
+                        </select>
+                    </div>
+                    <button id="refresh" type="button">
+                        <span class="refresh-icon" aria-hidden="true">↻</span>
+                        <span id="refresh-label">Refresh</span>
+                    </button>
+                </div>
+            </div>
+
+            <p class="notice" id="notice" role="status" data-kind="loading">Loading employees…</p>
+            <div id="employee-content" aria-busy="true">
+                <table id="employees" role="table" aria-labelledby="directory-title" hidden>
+                    <thead role="rowgroup">
+                        <tr role="row">
+                            <th scope="col" role="columnheader">Photo</th>
+                            <th scope="col" role="columnheader">Employee Name</th>
+                            <th scope="col" role="columnheader">Manager</th>
+                            <th scope="col" role="columnheader" class="amount">Salary</th>
+                            <th scope="col" role="columnheader" class="amount">Commission</th>
+                            <th scope="col" role="columnheader">Department</th>
+                            <th scope="col" role="columnheader" class="amount">Total Expense</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employee-rows" role="rowgroup"></tbody>
+                </table>
+            </div>
+            <noscript><p class="notice" data-kind="error">Enable JavaScript to load employee expenses.</p></noscript>
+        </section>
+    </main>
+</body>
+</html>

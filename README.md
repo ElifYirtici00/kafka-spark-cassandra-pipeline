@@ -4,6 +4,8 @@ Big Data Project 3 tracks employee expenses by department and displays each empl
 
 Development uses WSL/Linux, native service installations, and Gradle for Java builds. See the [native infrastructure guide](docs/native-infrastructure.md), [employee data setup](docs/project3-data.md), [expense producer guide](docs/expense-producer.md), [streaming ingestion guide](docs/expense-ingestion.md), [employee API guide](docs/employee-api.md), and [milestone checklist](docs/milestones.md).
 
+The dashboard runs at `http://127.0.0.1:8080/`. The [presentation guide](docs/final-demo.md) covers startup, generating and tracing expenses, and the final verification.
+
 ## Architecture
 
 1. MySQL stores employee records from `emp.csv` and department records from `dept.csv`.
@@ -22,7 +24,7 @@ Development uses WSL/Linux, native service installations, and Gradle for Java bu
 
 | Directory | Purpose |
 | --- | --- |
-| `backend/` | Spring Boot employee API and Gradle Wrapper. |
+| `backend/` | Spring Boot employee API, static dashboard, and Gradle Wrapper. |
 | `producer/` | CSV expense generation and Kafka routing by department. |
 | `spark/` | Kafka ingestion, Cassandra writes, and cumulative expense calculations. |
 | `scripts/` | Scripts for native service setup, data loading, and the demonstration. |
